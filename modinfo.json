@@ -1,0 +1,10 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "cool_artifacts",
+    "name": "cool artifacts",
+    "description": "adds a bunch off overpowred rare artifacts",
+    "dependencies": [ "tlg" ],
+    "obsolete": false
+  }
+]

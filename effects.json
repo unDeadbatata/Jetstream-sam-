@@ -1,0 +1,24 @@
+[
+  {
+    "id": "molecular_splitting",
+    "type": "effect_type",
+    "max_duration": "1 h",
+    "name": [ "Molecular Spliting" ],
+    "desc": [ "your molucular bonds have been weakened, making you more susceptible to damage (1.5 x intensity)." ],
+    "rating": "bad",
+    "show_in_info": true,
+    "show_intensity": true,
+    "int_add_val": 1,
+    "max_intensity": 999,
+    "int_decay_step": 0,
+    "enchantments": [
+      {
+        "condition": "ALWAYS",
+        "values": [
+          { "value": "ARMOR_STAB", "add": { "math": [ "u_effect_intensity('molecular_splitting')*1.5" ] } },
+          { "value": "ARMOR_CUT", "add": { "math": [ "u_effect_intensity('molecular_splitting')*1.5" ] } }
+        ]
+      }
+    ]
+  }
+]

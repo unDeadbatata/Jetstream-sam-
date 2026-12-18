@@ -1,0 +1,55 @@
+[
+  {
+    "type": "mod_tileset",
+    "compatibility": [
+      "Chibi_Ultica",
+      "MshockXottoplus",
+      "UNDEAD_PEOPLE",
+      "UNDEAD_PEOPLE_BASE",
+      "UNDEAD_PEOPLE_LEGACY",
+      "MshockXottoplus12",
+      "MSX++DEAD_PEOPLE",
+      "MshockRealXotto"
+    ],
+    "tiles-new": [
+      {
+        "file": "murasama_wield.png",
+        "tiles": [
+          { "id": "hf_murasama_off", "fg": 0, "rotates": false },
+          { "id": "hf_murasama_on", "fg": 1, "rotates": false },
+          { "id": "gun_scabbard", "fg": 2, "rotates": false },
+          { "id": "overlay_worn_gun_scabbard", "fg": 3, "rotates": false }
+        ]
+      },
+      {
+        "file": "murasama_animation.png",
+        "sprite_width": 36,
+        "sprite_height": 32,
+        "sprite_offset_x": -2,
+        "sprite_offset_y": 4,
+        "tiles": [
+          { "id": "overlay_wielded_hf_murasama_off", "fg": 4, "rotates": false },
+          {
+            "id": "overlay_wielded_hf_murasama_on",
+            "animated": true,
+            "fg": [
+              { "weight": 1, "sprite": 5 },
+              { "weight": 1, "sprite": 6 },
+              { "weight": 1, "sprite": 7 },
+              { "weight": 1, "sprite": 8 },
+              { "weight": 1, "sprite": 9 },
+              { "weight": 1, "sprite": 10 },
+              { "weight": 1, "sprite": 11 },
+              { "weight": 1, "sprite": 12 },
+              { "weight": 1, "sprite": 13 },
+              { "weight": 1, "sprite": 14 },
+              { "weight": 1, "sprite": 15 },
+              { "weight": 1, "sprite": 16 },
+              { "weight": 1, "sprite": 17 }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

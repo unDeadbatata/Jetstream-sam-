@@ -13,10 +13,9 @@
     "int_decay_step": 0,
     "enchantments": [
       {
-        "condition": "ALWAYS",
-        "values": [
-          { "value": "ARMOR_STAB", "add": { "math": [ "u_effect_intensity('molecular_splitting')*1.5" ] } },
-          { "value": "ARMOR_CUT", "add": { "math": [ "u_effect_intensity('molecular_splitting')*1.5" ] } }
+        "incoming_damage_mod": [
+          { "type": "stab", "add": { "math": [ "u_effect_intensity('molecular_splitting')*1.5" ] } },
+          { "type": "cut", "add": { "math": [ "u_effect_intensity('molecular_splitting')*1.5" ] } }
         ]
       }
     ]

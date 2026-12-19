@@ -1,16 +1,1 @@
-[
-  {
-    "id": "red_key",
-    "type": "GENERIC",
-    "category": "other",
-    "name": { "str": "red key" },
-    "description": "a red key, not only being made of a resilient material the key burns when you touch it or have it in your pocket.",
-    "weight": "8 g",
-    "volume": "2 ml",
-    "price": "0 cent",
-    "price_postapoc": "0 cent",
-    "material": [ "blood" ],
-    "symbol": "p",
-    "color": "red"
-  }
-]
+

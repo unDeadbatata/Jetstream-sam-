@@ -7,7 +7,8 @@
         "run_eoc_selector": [ "EOC_MURASAMA_LOCK" ],
         "allow_cancel": true,
         "names": [ "Unlock it" ],
-        "title": "Unlock the Murasama using the red key, allowing you to unsheathe it."
+        "condition": { "u_has_skill": { "skill": "cutting", "level": 7 } }
+        "title": "Unlock the Murasama proving you skill."
       }
     ]
   },
@@ -17,10 +18,9 @@
     "condition": { "u_has_item": "red_key" },
     "effect": [
       { "u_assign_activity": "ACT_GENERIC_EOC", "duration": "5 seconds" },
-      { "u_consume_item": "red_key" },
       { "u_consume_item": "hf_murasama_locked" },
       { "u_spawn_item": "hf_murasama_off", "container": "gun_scabbard", "suppress_message": true },
-      { "u_message": "You unlocked the murasama.", "type": "good" }
+      { "u_message": "The sword recognizes your skill and unlocks itself.", "type": "good" }
     ]
   }
 ]

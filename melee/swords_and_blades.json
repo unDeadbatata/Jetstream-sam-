@@ -1,0 +1,152 @@
+[
+  {
+    "id": "hf_murasama_off",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARTIFACT" ],
+    "name": { "str": "Murasama (off)", "str_pl": "Murasamas (off)" },
+    "description": "A notorious high-frequency blade dating back to the 16th century, due to the already impressive quality of the original weapon, it can cleanly cut through even the mightiest foe. Even turned off it is a powerful sword.",
+    "weight": "925 g",
+    "volume": "2625 ml",
+    "longest_side": "105 cm",
+    "price": "250 USD",
+    "price_postapoc": "94 USD",
+    "qualities": [ [ "CUT", 1 ], [ "BUTCHER", 8 ] ],
+    "weapon_category": [ "LONG_SWORDS" ],
+    "to_hit": { "grip": "weapon", "length": "long", "surface": "line", "balance": "good" },
+    "material": [ { "type": "carbonfiber", "portion": 1.1 }, { "type": "superalloy", "portion": 96 } ],
+    "repairs_with": [ "carbonfiber" ],
+    "symbol": "/",
+    "color": "red",
+    "tool_ammo": [ "battery" ],
+    "power_draw": "1 kW",
+    "charges_per_use": 0,
+    "passive_effects": [
+      {
+        "has": "WIELD",
+        "condition": "ACTIVE",
+        "hit_you_effect": [ { "id": "molecular_splitting_spell", "hit_self": false } ]
+      }
+    ],
+    "use_action": [
+      {
+        "type": "effect_on_conditions",
+        "menu_text": "Turn on",
+        "effect_on_conditions": [
+          {
+            "id": "EOC_toolweapon_activate_murasama",
+            "effect": [
+              { "turn_cost": { "math": [ "0" ] } },
+              { "u_make_sound": "The Murasama starts to release sparks", "type": "combat", "volume": 1 },
+              { "u_message": "The Murasama starts to release sparks" },
+              { "transform_item": "hf_murasama_on", "active": true }
+            ],
+            "false_effect": [ { "u_message": "The Murasama refuses to start" } ]
+          }
+        ]
+      },
+      { "type": "link_up", "cable_length": 1, "charge_rate": "20 W" }
+    ],
+    "techniques": [ "RAPID", "WIDE", "WBLOCK_2", "BRUTAL" ],
+    "flags": [ "NO_UNLOAD", "NO_RELOAD", "UNBREAKABLE_MELEE", "USE_UPS", "NONCONDUCTIVE", "SHEATH_SWORD", "COMBAT_TOGGLEABLE" ],
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "battery": 600 } } ],
+    "melee_damage": { "bash": 5, "cut": 45 }
+  },
+  {
+    "id": "hf_murasama_on",
+    "copy-from": "hf_murasama_off",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARTIFACT" ],
+    "name": { "str": "Murasama (on)", "str_pl": "Murasamas (on)" },
+    "description": "A notorious high-frequency blade dating back to the 16th century, due to the already impressive quality of the original weapon, it can cleanly cut through even the mightiest foe. It is ready for bloodshed!",
+    "power_draw": "1 kW",
+    "charges_per_use": 0,
+    "extend": { "flags": [ "REACH_ATTACK", "TRADER_AVOID", "SPAWN_ACTIVE" ] },
+    "revert_to": "hf_murasama_off",
+    "use_action": [
+      { "ammo_scale": 0, "target": "hf_murasama_off", "msg": "Your %s stop glowing.", "menu_text": "Turn off", "type": "transform" },
+      { "type": "link_up", "cable_length": 1, "charge_rate": "20 W" }
+    ],
+    "tick_action": {
+      "type": "effect_on_conditions",
+      "effect_on_conditions": [
+        {
+          "id": "EOC_toolweapon_running_murasama",
+          "effect": {
+            "run_eocs": "EOC_toolweapon_running",
+            "variables": {
+              "sound_chance": 5,
+              "sound_message": { "i18n": true, "str": "Your Murasama buzzes." },
+              "volume": 1,
+              "revert_to": "hf_murasama_off"
+            }
+          }
+        }
+      ]
+    },
+    "melee_damage": { "bash": 5, "cut": 45 }
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEST_MAIN",
+    "effect": [ { "u_spawn_item": "flashlight_on", "suppress_message": true, "force_equip": true } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MURASAMA_MAIN",
+    "effect": [
+      {
+        "u_run_inv_eocs": "all",
+        "search_data": [ { "id": "hf_murasama_off" }, { "id": "hf_murasama_on" } ],
+        "true_eocs": [
+          {
+            "id": "EOC_MURASANA_CHARGE",
+            "effect": [
+              { "if": { "math": [ "n_val('power') == 0" ] }, "then": { "math": [ "n_val('power') = 1" ] } },
+              { "u_add_effect": "murasama_energy", "intensity": { "math": [ "n_val('power')" ] }, "duration": 666 },
+              "npc_die"
+            ]
+          }
+        ]
+      },
+      { "u_spawn_item": "hf_murasama_on", "suppress_message": true, "force_equip": true },
+      {
+        "u_run_inv_eocs": "all",
+        "search_data": [ { "id": "hf_murasama_on" } ],
+        "true_eocs": [
+          {
+            "id": "EOC_MURASAMA_RECHARGE",
+            "effect": [ { "math": [ "n_val('power') = u_effect_intensity('murasama_energy')" ] }, { "u_lose_effect": "murasama_energy" } ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "molecular_splitting_spell",
+    "type": "SPELL",
+    "name": { "str": "", "//~": "" },
+    "description": { "str": "", "//~": "" },
+    "valid_targets": [ "hostile", "ground", "field", "ally" ],
+    "flags": [
+      "NO_SPELLCASTING",
+      "NO_PSIONICS",
+      "NO_FAIL",
+      "NO_HANDS",
+      "NO_LEGS",
+      "NON_MAGICA",
+      "NO_PROJECTILE",
+      "SILENT",
+      "IGNORE_WALLS",
+      "NO_EXPLOSION_SFX"
+    ],
+    "damage_type": "pure",
+    "min_damage": 0,
+    "min_range": 2,
+    "shape": "blast",
+    "effect": "attack",
+    "min_accuracy": 20,
+    "effect_str": "molecular_splitting",
+    "min_duration": 360000,
+    "max_duration": 360000
+  }
+]

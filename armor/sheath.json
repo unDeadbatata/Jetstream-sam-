@@ -1,0 +1,81 @@
+[
+  {
+    "id": "gun_scabbard",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR", "TOOL" ],
+    "name": { "str": "gun scabbard" },
+    "description": "speciall.",
+    "weight": "1625 g",
+    "volume": "3 L",
+    "price": "75 USD",
+    "price_postapoc": "5 USD",
+    "material": [ "carbonfiber", "aluminum", "steel" ],
+    "symbol": "[",
+    "looks_like": "sheath",
+    "color": "dark_gray",
+    "material_thickness": 1,
+    "charges_per_use": 1,
+    "pocket_data": [
+      {
+        "pocket_type": "MAGAZINE_WELL",
+        "item_restriction": [
+          "stanag10"
+        ]
+      },
+      {
+        "magazine_well": "2625 ml",
+        "max_contains_volume": "2630 ml",
+        "max_contains_weight": "925 kg",
+        "max_item_length": "105 cm",
+        "moves": 30,
+        "holster": true,
+        "flag_restriction": [ "SHEATH_SWORD" ],
+        "volume_encumber_modifier": 0.25
+      }
+    ],
+    "use_action": [ { "type": "holster", "holster_prompt": "Sheath sword", "holster_msg": "You sheath your %s" }, {
+  "type": "consume_drug",
+  "activation_message": "You smoke your crack rocks.  Mother would be proud.",
+  "effects": [
+    {
+      "id": "explosive_draw",
+      "duration": 3,
+      "bp": "torso",
+      "permanent": false,
+      "intensity": 3
+    }
+  ]
+} ],
+    "flags": [ "BELTED", "OVERSIZE", "WATER_FRIENDLY", "STURDY" ],
+    "armor": [ { "encumbrance": 2, "coverage": 100, "covers": [ "torso" ], "specifically_covers": [ "torso_waist" ] } ],
+    "tool_ammo": [ "223" ],
+    "melee_damage": { "bash": 4 }
+  },
+  {
+    "looks_like": "stanag30",
+    "id": "stanag10_s",
+    "type": "ITEM",
+    "subtypes": [ "MAGAZINE" ],
+    "name": { "str": "STANAG 10-round magazine" },
+    "description": "A modified compact 10-round magazine that uses .223 blank rounds",
+    "weight": "84 g",
+    "volume": "134 ml",
+    "longest_side": "91 mm",
+    "price": "50 USD",
+    "price_postapoc": "1 USD",
+    "material": [ "plastic" ],
+    "symbol": "#",
+    "color": "light_gray",
+    "ammo_type": [ "223" ],
+    "flags": [ "MAG_COMPACT" ],
+    "pocket_data": [
+      {
+        "pocket_type": "MAGAZINE",
+        "rigid": true,
+        "ammo_restriction": { "223": 10 }
+      }
+    ]
+  }
+]
+
+

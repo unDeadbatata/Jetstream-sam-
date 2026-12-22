@@ -4,7 +4,7 @@
     "id": "cool_artifacts",
     "name": "cool artifacts",
     "authors": [ "thepope4994" ],   
-    "description": "adds a bunch off "balanced" rare artifacts",
+    "description": "adds a bunch off “balanced” rare artifacts",
     "category": "items",
     "dependencies": [ "dda" ],
     "obsolete": false

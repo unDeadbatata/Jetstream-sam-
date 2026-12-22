@@ -6,6 +6,7 @@
     "name": { "str": "Murasama (off)", "str_pl": "Murasamas (off)" },
     "description": "A notorious high-frequency blade dating back to the 16th century, due to the already impressive quality of the original weapon, it can cleanly cut through even the mightiest foe. Even turned off it is a powerful sword.",
     "weight": "925 g",
+    "//" : "the weight is to light is lighter than a katana and does a lot more damage"
     "volume": "2625 ml",
     "longest_side": "105 cm",
     "price": "250 USD",
@@ -49,7 +50,7 @@
     "techniques": [ "RAPID", "WIDE", "WBLOCK_2", "BRUTAL" ],
     "flags": [ "NO_UNLOAD", "NO_RELOAD", "UNBREAKABLE", "USE_UPS", "NONCONDUCTIVE", "SHEATH_SWORD", "COMBAT_TOGGLEABLE" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "battery": 600 } } ],
-    "melee_damage": { "bash": 5, "cut": 45 }
+    "melee_damage": { "bash": 6, "cut": 45 }
   },
   {
     "id": "hf_murasama_on",
@@ -83,12 +84,7 @@
         }
       ]
     },
-    "melee_damage": { "bash": 5, "cut": 45 }
-  },
-  {
-    "type": "effect_on_condition",
-    "id": "EOC_TEST_MAIN",
-    "effect": [ { "u_spawn_item": "flashlight_on", "suppress_message": true, "force_equip": true } ]
+    "melee_damage": { "bash": 6, "cut": 45 }
   },
   {
     "type": "effect_on_condition",
@@ -97,9 +93,15 @@
       {
         "u_run_inv_eocs": "all",
         "search_data": [ { "id": "hf_murasama_off" }, { "id": "hf_murasama_on" } ],
+        "//": "check if you actualy have the sword in your inventory",
         "true_eocs": [
           {
             "id": "EOC_MURASANA_CHARGE",
+            "//": "check how much energy does it have, if it's 0, I'll give a 1 free charge.",
+            "//1": "Apply an invisible and harmless effect with an intensity equal to the sword's energy",
+            "//2": "npc_die delete the sword. because as far as is know dosen't exist a force wield effect",
+            "//3": "A copy of the sword will then spawn in your hands.",
+            "//4": "Lastly, the sword that spawned will be activated and will have a charge equal to your invisible effect (because I can't figure out a better way to do this)",
             "effect": [
               { "if": { "math": [ "n_val('power') == 0" ] }, "then": { "math": [ "n_val('power') = 1" ] } },
               { "u_add_effect": "murasama_energy", "intensity": { "math": [ "n_val('power')" ] }, "duration": 666 },
